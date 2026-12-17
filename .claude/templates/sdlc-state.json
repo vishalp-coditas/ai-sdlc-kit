@@ -1,0 +1,22 @@
+{
+  "project": "<project-name>",
+  "phase": "1",
+  "stages": [
+    {"id": "00", "name": "Process setup", "skill": "sdlc", "status": "in_progress", "requires": [], "paths": []},
+    {"id": "01", "name": "Discovery", "skill": "discovery", "status": "not_started", "requires": ["00"], "paths": ["docs/01-discovery"]},
+    {"id": "02", "name": "Requirements", "skill": "requirements", "status": "not_started", "requires": ["01"], "paths": ["docs/02-requirements"]},
+    {"id": "03", "name": "Planning", "skill": "planning", "status": "not_started", "requires": ["02"], "paths": ["docs/03-planning"]},
+    {"id": "04", "name": "Architecture", "skill": "architecture", "status": "not_started", "requires": ["03"], "paths": ["docs/04-architecture"]},
+    {"id": "05a", "name": "UX design", "skill": "design", "status": "not_started", "requires": ["04"], "paths": ["docs/05-design/ux"]},
+    {"id": "05b", "name": "API contract and data model", "skill": "design", "status": "not_started", "requires": ["05a"], "paths": ["docs/05-design/contract"]},
+    {"id": "05c", "name": "Test specification", "skill": "design", "status": "not_started", "requires": ["05b"], "paths": ["docs/05-design/test-spec"]},
+    {"id": "06", "name": "Development", "skill": "build", "status": "not_started", "requires": ["05c"], "paths": ["codebase"], "branch": false},
+    {"id": "07", "name": "Verification", "skill": "qa", "status": "not_started", "requires": ["05c"], "paths": ["docs/07-testing"]},
+    {"id": "08", "name": "Release", "skill": "release", "status": "not_started", "requires": ["07"], "paths": ["docs/08-deployment"]},
+    {"id": "09", "name": "Operations", "skill": "ops", "status": "not_started", "requires": ["08"], "paths": ["docs/09-operations"]}
+  ],
+  "readonly": [],
+  "guarded_specs": {"docs/05-design/contract": "05b", "codebase/packages/contract": "05b", "docs/05-design/test-spec": "05c"},
+  "on_code_edit": "",
+  "open_items": ["Fill in CLAUDE.md project profile", "Approve stage 00 (playbook + kit) to start discovery"]
+}
